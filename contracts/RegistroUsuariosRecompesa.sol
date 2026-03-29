@@ -1,6 +1,40 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
+/**
+ * @title Registro de Usuarios e Recompensa
+ * @dev Contrato para gerenciamento de identidades e recompensas tokenizadas.
+ * ============================================================================
+ * CONCEITOS FUNDAMENTAIS DE BLOCKCHAIN APLICADOS NESTE CONTRATO:
+ * ============================================================================
+ * * 1. O que é Gas?
+ * Gas é a unidade de medida do esforço computacional necessário para executar 
+ * operações na rede Ethereum. Funções que alteram dados (como registrarUsuario) 
+ * consomem Gas pago pelo remetente. Funções de leitura (como consultarUsuario) 
+ * são gratuitas.
+ * * 2. Como funciona a EVM (Ethereum Virtual Machine)?
+ * A EVM é o ambiente de execução isolado onde este contrato roda. Ela garante 
+ * que o código seja executado exatamente da mesma forma em todos os nós da 
+ * rede global, garantindo o consenso descentralizado sem depender de um 
+ * servidor central.
+ * * 3. Diferença para Contratos Tradicionais:
+ * Enquanto um contrato tradicional depende de advogados e do sistema judiciário 
+ * para garantir seu cumprimento, um Smart Contract é autoexecutável. A regra 
+ * "O código é a lei" significa que as lógicas matemáticas aqui descritas são 
+ * imutáveis e impossíveis de serem fraudadas ou ignoradas pelas partes.
+ * ============================================================================
+ * CASO DE USO REAL: PROGRAMA DE RECOMPENÇAS PARA INSTITUIÇÕES DE ENSINO
+ * ============================================================================
+ * Este contrato pode atuar como o motor principal de um sistema de incentivo 
+ * (como a gamificação de atividades em um campus universitário).
+ * Exemplo: Alunos do campus se registram no sistema associando suas identidades 
+ * a uma carteira digital (registrarUsuario). Professores podem recompensar esses
+ * alunos (recompensarUsuario) por entregarem projetos de pesquisa ou participarem 
+ * de eventos. Os saldos acumulados (saldos) são transparentes, imutáveis e podem
+ * ser posteriormente trocados por benefícios ou créditos extras, sem risco de
+ * manipulação de dados em bancos centrais.
+ */
+
 contract RegistroUsuariosRecompensa {
     
     // Estrutura para armazenar informações do usuário
@@ -33,6 +67,7 @@ contract RegistroUsuariosRecompensa {
     // Função para registrar um novo usuário, que recebe o nome do usuário como parâmetro
     function registrarUsuario(string memory _nome) public {
         require(bytes(_nome).length > 0, "O nome do usuario nao pode ser vazio."); // Verifica se o nome do usuário não é vazio
+        require(bytes(_nome).length <= 100, "O nome do usuario nao pode exceder 100 caracteres."); // Verifica se o nome do usuário não excede 100 caracteres
         require(!usuarios[msg.sender].registrado, "Usuario ja registrado."); // Verifica se o usuário já está registrado
 
         usuarios[msg.sender] = Usuario(_nome, true); // Armazena as informações do usuário no mapeamento
