@@ -1,57 +1,124 @@
-# Sample Hardhat 3 Beta Project (`node:test` and `viem`)
+## Sistema de Recompensas para Instituições de Ensino
 
-This project showcases a Hardhat 3 Beta project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+O projeto é um Smart Contract em Solidity com propósito educacional, desenvolvido no contexto da formação **Residência em TIC 29 (Web 3.0)**.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+O contrato simula um sistema de gamificação, no qual um administrador pode:
 
-## Project Overview
+- Registrar usuários vinculando nome e carteira digital.
+- Distribuir recompensas (pontos/tokens simulados).
+- Consultar dados individuais e listar todos os usuários cadastrados.
 
-This example project includes:
+Um possivel cenário de uso seria atuar como o motor principal de um sistema de incentivo para estudantes universitários.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+Exemplo: Alunos do campus se registram no sistema associando suas identidades a uma carteira digital. Professores podem recompensar esses alunos por entregarem projetos de pesquisa ou participarem de eventos. Os saldos acumulados são transparentes, imutáveis e podem ser posteriormente trocados por benefícios ou créditos extras, sem risco de manipulação de dados em bancos centralizados.
 
-## Usage
+## Tecnologias Utilizadas
 
-### Running Tests
+- Solidity 0.8.28 - Linguagem de programação para smart contracts
+- Hardhat 3.2.0 - Framework para desenvolvimento de smart contracts
+- Viem 2.47.6 - Cliente Ethereum
+- Node.js 22.20.0
+- NPM 10.9.3
 
-To run all the tests in the project, execute the following command:
+## Funcionalidades
 
-```shell
-npx hardhat test
+- Registro de usuário com validação de nome:
+  - Não permite nome vazio.
+  - Não permite nome acima de 100 caracteres.
+  - Não permite cadastro duplicado para a mesma carteira.
+- Controle de acesso com `modifier`:
+  - Apenas o administrador pode recompensar usuários.
+  - Apenas o administrador pode listar todos os usuários.
+- Recompensa de usuários registrados por saldo interno (`mapping`).
+- Consulta individual com proteção de privacidade:
+  - Apenas o próprio usuário ou o administrador podem consultar os dados.
+- Emissão de eventos:
+  - `UsuarioRegistrado`
+  - `RecompensaAtribuida`
+
+## Pré-requisitos
+
+- **Node.js** (recomendado: versão LTS)
+- **npm**
+- Carteira com fundos de teste (apenas para deploy em testnet)
+- Variáveis de ambiente/configuração para Sepolia:
+  - `SEPOLIA_RPC_URL`
+  - `SEPOLIA_PRIVATE_KEY`
+
+## Guia de Instalação e Execução
+
+### 1. Clonar o repositório
+
+```bash
+git clone git@github.com:joaoAaf/registro-recompensa.git
+cd registro-recompensa
 ```
 
-You can also selectively run the Solidity or `node:test` tests:
+### 2. Instalar dependências
 
-```shell
-npx hardhat test solidity
-npx hardhat test nodejs
+```bash
+npm install
 ```
 
-### Make a deployment to Sepolia
+### 3. Rodar os testes automatizados
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+Executa os testes configurados no projeto (`hardhat test nodejs`):
 
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+```bash
+npm test
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+## Deploy
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+### Deploy local (rede Hardhat simulada)
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+Usando o script definido no `package.json`:
 
-```shell
+```bash
+npm run deploy
+```
+
+### Deploy em Sepolia (testnet)
+
+1. Configure as variáveis necessárias:
+
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+2. Execute o deploy em Sepolia:
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+```bash
+npx hardhat ignition deploy --network sepolia ./ignition/modules/Deploy.js
 ```
+
+## Estrutura do Projeto
+
+```text
+registro-recompensa/
+├── contracts/
+│   └── RegistroUsuariosRecompesa.sol
+├── ignition/
+│   └── modules/
+│       └── Deploy.js
+├── scripts/
+│   └── send-op-tx.ts
+├── test/
+│   └── RegistroUsuariosRecompensa.integration.test.js
+├── .gitignore
+├── hardhat.config.ts
+├── package-lock.json
+├── package.json
+├── tsconfig.json
+├── SAMPLE_HARDHAT_PROJECT.md
+└── README.md
+```
+
+## Licença
+
+Distribuído sob a licença **MIT**.
+
+![Solidity](https://img.shields.io/badge/Solidity-0.8.28-363636?logo=solidity)
+![Hardhat](https://img.shields.io/badge/Hardhat-3.2.0-FFF100?logo=ethereum&logoColor=000)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)

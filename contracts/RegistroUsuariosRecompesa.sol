@@ -2,7 +2,7 @@
 pragma solidity ^0.8.28;
 
 /**
- * @title Registro de Usuarios e Recompensa
+ * @title Sistema de Recompensas para Instituições de Ensino
  * @dev Contrato para gerenciamento de identidades e recompensas tokenizadas.
  * ============================================================================
  * CONCEITOS FUNDAMENTAIS DE BLOCKCHAIN APLICADOS NESTE CONTRATO:
@@ -23,16 +23,16 @@ pragma solidity ^0.8.28;
  * "O código é a lei" significa que as lógicas matemáticas aqui descritas são
  * imutáveis e impossíveis de serem fraudadas ou ignoradas pelas partes.
  * ============================================================================
- * CASO DE USO REAL: PROGRAMA DE RECOMPENÇAS PARA INSTITUIÇÕES DE ENSINO
+ * CASO DE USO REAL: SISTEMA DE RECOMPENÇAS PARA INSTITUIÇÕES DE ENSINO
  * ============================================================================
  * Este contrato pode atuar como o motor principal de um sistema de incentivo
- * (como a gamificação de atividades em um campus universitário).
+ * (gamificação) para atividades de estudantes em um campus universitário.
  * Exemplo: Alunos do campus se registram no sistema associando suas identidades
  * a uma carteira digital (registrarUsuario). Professores podem recompensar esses
  * alunos (recompensarUsuario) por entregarem projetos de pesquisa ou participarem
  * de eventos. Os saldos acumulados (saldos) são transparentes, imutáveis e podem
  * ser posteriormente trocados por benefícios ou créditos extras, sem risco de
- * manipulação de dados em bancos centrais.
+ * manipulação de dados em bancos centralizados.
  */
 
 contract RegistroUsuariosRecompensa {
