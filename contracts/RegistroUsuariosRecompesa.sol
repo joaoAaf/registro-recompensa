@@ -42,6 +42,13 @@ contract RegistroUsuariosRecompensa {
         string nome;
         bool registrado; // Indica se o usuário está registrado, para evitar registros duplicados
     }
+
+    // Estrutura para retornar detalhes do usuário, incluindo o endereço da carteira, nome e saldo de recompensas
+    struct DetalheUsuario {
+        address carteira;
+        string nome;
+        uint256 saldo;
+    }
     
     // Mapeamento para armazenar os usuários registrados, associando o endereço do usuário à sua estrutura de dados
     mapping (address => Usuario) private usuarios;
@@ -49,6 +56,9 @@ contract RegistroUsuariosRecompensa {
     // Mapeamento para armazenar os saldos de recompensas dos usuários, associando o endereço do usuário ao seu saldo
     mapping (address => uint256) private saldos;
     
+    // Array para armazenar os endereços dos usuários registrados, visando a iteração e consulta de todos os usuários
+    address[] private enderecosUsuarios;
+
     address public admin; // Endereço do administrador do contrato, que tem permissão para atribuir recompensas
 
     event UsuarioRegistrado(address indexed usuario, string nome); // Evento para notificar quando um usuário é registrado
@@ -74,6 +84,8 @@ contract RegistroUsuariosRecompensa {
 
         saldos[msg.sender] = 0; // Inicializa o saldo de recompensas do usuário como zero
 
+        enderecosUsuarios.push(msg.sender); // Adiciona o endereço do usuário ao array de endereços
+
         emit UsuarioRegistrado(msg.sender, _nome); // Emite um evento para notificar que um usuário foi registrado
     }
 
@@ -93,6 +105,23 @@ contract RegistroUsuariosRecompensa {
         require(msg.sender == admin || msg.sender == _carteira, "Apenas o administrador ou o proprio usuario podem consultar as informacoes.");
 
         return (_carteira, usuarios[_carteira].nome, saldos[_carteira]);
+    }
+
+    // Função para listar todos os usuários registrados, que retorna um array de estruturas DetalheUsuario contendo o endereço, nome e saldo de recompensas de cada usuário
+    function listarUsuarios() public view somenteAdmin returns (DetalheUsuario[] memory) {
+        // Cria um array de DetalheUsuario com o mesmo tamanho do array de endereços de usuários registrados
+        DetalheUsuario[] memory detalhes = new DetalheUsuario[](enderecosUsuarios.length);
+        
+        // Itera sobre o array de endereços de usuários registrados e preenche o array de detalhes com as informações de cada usuário
+        for (uint256 i = 0; i < enderecosUsuarios.length; i++) {
+            address usuario = enderecosUsuarios[i];
+            detalhes[i] = DetalheUsuario({
+                carteira: usuario,
+                nome: usuarios[usuario].nome,
+                saldo: saldos[usuario]
+            });
+        }
+        return detalhes;
     }
 
 }
