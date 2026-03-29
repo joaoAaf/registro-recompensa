@@ -4,7 +4,8 @@
   "description": "App para registrar usuarios e distribuir recompensas",
   "main": "index.js",
   "scripts": {
-    "test": "hardhat test nodejs"
+    "test": "hardhat test nodejs",
+    "deploy": "hardhat ignition deploy ./ignition/modules/Deploy.js"
   },
   "keywords": [],
   "author": "",
